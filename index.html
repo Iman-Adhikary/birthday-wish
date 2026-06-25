@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday My Sona Manik 🌸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Lato:wght@300;400;700&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       TOKENS
+    ============================================================ */
+    :root {
+      --rose:       #F9A8C9;
+      --rose-deep:  #E8729A;
+      --blush:      #FDE8F0;
+      --petal:      #FDFAFC;
+      --white:      #FFFFFF;
+      --mauve:      #C9739A;
+      --gold:       #F7C59F;
+      --gold-deep:  #E8A87C;
+      --lilac:      #E8D5F0;
+      --text-dark:  #3D1C2E;
+      --text-mid:   #6B3752;
+      --text-light: #C9A0B8;
+      --shadow:     0 8px 40px rgba(233,114,154,0.18);
+      --shadow-lg:  0 20px 60px rgba(233,114,154,0.28);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--petal);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ctext y='20' font-size='20'%3E🌸%3C/text%3E%3C/svg%3E"), auto;
+    }
+
+    /* ============================================================
+       FLOATING PETALS BACKGROUND
+    ============================================================ */
+    #petal-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      background: linear-gradient(160deg, #fff0f6 0%, #ffe4ef 40%, #ffd6e8 100%);
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(249,168,201,0.35) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(200,150,220,0.25) 0%, transparent 50%);
+    }
+
+    .crown-emoji {
+      font-size: 4rem;
+      animation: float 3s ease-in-out infinite;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-date-badge {
+      background: linear-gradient(135deg, var(--rose), var(--mauve));
+      color: white;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+      display: inline-block;
+      box-shadow: 0 4px 15px rgba(233,114,154,0.4);
+    }
+
+    .hero-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(3rem, 9vw, 7rem);
+      font-weight: 700;
+      line-height: 1.1;
+      background: linear-gradient(135deg, var(--rose-deep) 0%, var(--mauve) 50%, #9B5EA2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.8rem, 5vw, 3.5rem);
+      color: var(--mauve);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-subtitle {
+      font-family: 'Lato', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--text-mid);
+      letter-spacing: 1px;
+      max-width: 500px;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+
+    .age-reveal-btn {
+      background: linear-gradient(135deg, var(--rose-deep), var(--mauve));
+      color: white;
+      border: none;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.3rem;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(233,114,154,0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .age-reveal-btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s;
+    }
+    .age-reveal-btn:hover::before { left: 100%; }
+    .age-reveal-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(233,114,154,0.55); }
+
+    .hero-flowers {
+      position: absolute;
+      font-size: 2.5rem;
+      animation: floatPetal 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .hero-flowers:nth-child(1) { top:8%; left:5%; animation-delay:0s; }
+    .hero-flowers:nth-child(2) { top:15%; right:8%; animation-delay:1s; font-size:1.8rem; }
+    .hero-flowers:nth-child(3) { bottom:20%; left:3%; animation-delay:2s; font-size:2rem; }
+    .hero-flowers:nth-child(4) { bottom:15%; right:5%; animation-delay:0.5s; font-size:3rem; }
+    .hero-flowers:nth-child(5) { top:45%; left:1%; animation-delay:1.5s; font-size:1.5rem; }
+    .hero-flowers:nth-child(6) { top:45%; right:1%; animation-delay:2.5s; font-size:1.5rem; }
+
+    /* ============================================================
+       COUNTDOWN / AGE COUNTER
+    ============================================================ */
+    .age-section {
+      background: linear-gradient(135deg, var(--blush), var(--lilac));
+      padding: 5rem 2rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-eyebrow {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--rose-deep);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--mauve);
+    }
+
+    .countdown-grid {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 3rem;
+    }
+
+    .count-box {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem 2.5rem;
+      box-shadow: var(--shadow);
+      min-width: 120px;
+      border: 2px solid var(--rose);
+      transition: transform 0.3s;
+    }
+    .count-box:hover { transform: translateY(-5px); }
+
+    .count-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      display: block;
+      line-height: 1;
+    }
+
+    .count-label {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-light);
+      display: block;
+      margin-top: 0.5rem;
+    }
+
+    /* ============================================================
+       LOVE LETTER SECTION
+    ============================================================ */
+    .letter-section {
+      padding: 6rem 2rem;
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .letter-card {
+      background: white;
+      border-radius: 32px;
+      padding: 4rem 3.5rem;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--rose);
+      position: relative;
+    }
+
+    .letter-card::before {
+      content: '💌';
+      position: absolute;
+      top: -1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 3rem;
+    }
+
+    .letter-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.4rem;
+      line-height: 2;
+      color: var(--text-mid);
+    }
+
+    .letter-text .highlight {
+      color: var(--rose-deep);
+      font-weight: 700;
+      font-size: 1.6rem;
+    }
+
+    .letter-sig {
+      margin-top: 2rem;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.8rem;
+      color: var(--mauve);
+      font-weight: 700;
+    }
+
+    /* ============================================================
+       PHOTO GALLERY
+    ============================================================ */
+    .gallery-section {
+      padding: 6rem 2rem;
+      background: linear-gradient(180deg, var(--petal) 0%, var(--blush) 100%);
+      position: relative;
+      z-index: 1;
+    }
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .photo-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.4s;
+      cursor: pointer;
+      border: 2px solid transparent;
+      position: relative;
+    }
+    .photo-card:hover {
+      transform: translateY(-10px) rotate(1deg);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--rose);
+    }
+    .photo-card:nth-child(even):hover { transform: translateY(-10px) rotate(-1deg); }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      display: block;
+      background: linear-gradient(135deg, var(--blush) 0%, var(--lilac) 100%);
+    }
+
+    /* Placeholder styling for photos not yet added */
+    .photo-placeholder {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: linear-gradient(135deg, #fde8f0 0%, #f5d0e8 40%, #eed5f5 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .photo-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(249,168,201,0.1) 10px,
+        rgba(249,168,201,0.1) 20px
+      );
+    }
+    .photo-placeholder .ph-icon {
+      font-size: 3.5rem;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .photo-placeholder .ph-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1rem;
+      color: var(--mauve);
+      margin-top: 0.75rem;
+      text-align: center;
+      padding: 0 1rem;
+      line-height: 1.5;
+    }
+    /* To add your photo: replace .photo-placeholder with <img class="photo-frame" src="YOUR_IMAGE.jpg" alt="..."> */
+
+    .photo-caption {
+      padding: 1.5rem;
+      background: white;
+    }
+
+    .photo-quote {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    .photo-emoji-row {
+      margin-top: 0.75rem;
+      font-size: 1.1rem;
+      letter-spacing: 4px;
+    }
+
+    .photo-tag {
+      display: inline-block;
+      background: var(--blush);
+      color: var(--rose-deep);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;
+      margin-top: 0.75rem;
+    }
+
+    /* ============================================================
+       MOOD BOARD / TOGGLE BUTTONS
+    ============================================================ */
+    .mood-section {
+      padding: 6rem 2rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .mood-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin: 2.5rem auto 3rem;
+      max-width: 700px;
+    }
+
+    .mood-pill {
+      background: white;
+      border: 2px solid var(--rose);
+      color: var(--mauve);
+      border-radius: 50px;
+      padding: 0.75rem 1.75rem;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+      box-shadow: 0 4px 15px rgba(233,114,154,0.15);
+    }
+    .mood-pill:hover, .mood-pill.active {
+      background: linear-gradient(135deg, var(--rose-deep), var(--mauve));
+      color: white;
+      border-color: transparent;
+      transform: scale(1.08);
+      box-shadow: 0 8px 25px rgba(233,114,154,0.4);
+    }
+
+    .mood-display {
+      background: white;
+      border-radius: 28px;
+      padding: 3rem;
+      max-width: 600px;
+      margin: 0 auto;
+      box-shadow: var(--shadow);
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--rose);
+      transition: all 0.4s;
+    }
+
+    .mood-emoji-big { font-size: 4rem; margin-bottom: 1rem; }
+
+    .mood-msg {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    /* ============================================================
+       MUSIC / VIBE TOGGLE
+    ============================================================ */
+    .music-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose-deep), var(--mauve));
+      border: none;
+      color: white;
+      font-size: 1.6rem;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(233,114,154,0.5);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s;
+      animation: musicPulse 2s ease-in-out infinite;
+    }
+    .music-btn:hover { transform: scale(1.1); }
+
+    /* ============================================================
+       CONFETTI BUTTON
+    ============================================================ */
+    .confetti-btn {
+      background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+      color: white;
+      border: none;
+      padding: 1.1rem 2.8rem;
+      border-radius: 50px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.3rem;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(231,168,124,0.5);
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin: 1rem;
+    }
+    .confetti-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 35px rgba(231,168,124,0.6);
+    }
+
+    /* ============================================================
+       WISHES WALL
+    ============================================================ */
+    .wishes-section {
+      padding: 6rem 2rem;
+      background: linear-gradient(135deg, var(--blush), white);
+      position: relative;
+      z-index: 1;
+    }
+
+    .wishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 3rem auto 0;
+    }
+
+    .wish-card {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--rose);
+      transition: transform 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .wish-card::after {
+      content: attr(data-emoji);
+      position: absolute;
+      bottom: -0.5rem; right: 0.5rem;
+      font-size: 4rem;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+    .wish-card:hover { transform: translateY(-5px); }
+    .wish-card:nth-child(2) { border-left-color: var(--mauve); }
+    .wish-card:nth-child(3) { border-left-color: var(--gold-deep); }
+    .wish-card:nth-child(4) { border-left-color: #9B5EA2; }
+    .wish-card:nth-child(5) { border-left-color: #E8729A; }
+    .wish-card:nth-child(6) { border-left-color: var(--gold); }
+
+    .wish-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+
+    .wish-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.15rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       TIMELINE
+    ============================================================ */
+    .timeline-section {
+      padding: 6rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .timeline {
+      max-width: 700px;
+      margin: 4rem auto 0;
+      position: relative;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--rose), var(--mauve), var(--lilac));
+      transform: translateX(-50%);
+    }
+
+    .tl-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    .tl-item:nth-child(odd) { flex-direction: row-reverse; }
+    .tl-item:nth-child(odd) .tl-content { text-align: right; }
+
+    .tl-dot {
+      flex-shrink: 0;
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose-deep), var(--mauve));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 15px rgba(233,114,154,0.4);
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+
+    .tl-content {
+      background: white;
+      border-radius: 20px;
+      padding: 1.5rem 2rem;
+      box-shadow: var(--shadow);
+      width: calc(50% - 50px);
+      border: 1px solid var(--rose);
+    }
+
+    .tl-year {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--rose-deep);
+    }
+
+    .tl-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.1rem;
+      color: var(--text-mid);
+      margin-top: 0.4rem;
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       QUOTE CAROUSEL
+    ============================================================ */
+    .quote-section {
+      padding: 7rem 2rem;
+      background: linear-gradient(160deg, #2D1229 0%, #5C1F45 50%, #2D1229 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .quote-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(249,168,201,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, rgba(200,150,220,0.1) 0%, transparent 60%);
+    }
+
+    .stars-row {
+      font-size: 1.5rem;
+      letter-spacing: 8px;
+      margin-bottom: 2rem;
+      opacity: 0.7;
+    }
+
+    .quote-carousel {
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+      min-height: 200px;
+    }
+
+    .quote-slide {
+      display: none;
+      animation: fadeIn 0.7s ease;
+    }
+    .quote-slide.active { display: block; }
+
+    .quote-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      color: var(--rose);
+      opacity: 0.3;
+      line-height: 0.5;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .quote-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.2rem, 3vw, 1.7rem);
+      color: white;
+      line-height: 1.7;
+    }
+
+    .quote-attr {
+      margin-top: 1.5rem;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.1rem;
+      color: var(--rose);
+    }
+
+    .quote-nav {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2.5rem;
+    }
+
+    .q-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: rgba(249,168,201,0.3);
+      cursor: pointer;
+      border: none;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .q-dot.active {
+      background: var(--rose);
+      transform: scale(1.4);
+    }
+
+    .quote-arrows {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+
+    .q-arrow {
+      background: rgba(255,255,255,0.1);
+      border: 2px solid var(--rose);
+      color: var(--rose);
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .q-arrow:hover {
+      background: var(--rose);
+      color: white;
+      transform: scale(1.1);
+    }
+
+    /* ============================================================
+       LOVE METER
+    ============================================================ */
+    .meter-section {
+      padding: 6rem 2rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .love-meter-wrap {
+      max-width: 500px;
+      margin: 3rem auto 0;
+    }
+
+    .meter-bar-bg {
+      width: 100%;
+      height: 32px;
+      background: var(--blush);
+      border-radius: 50px;
+      overflow: hidden;
+      border: 2px solid var(--rose);
+      position: relative;
+    }
+
+    .meter-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--rose), var(--mauve), #9B5EA2);
+      border-radius: 50px;
+      transition: width 2s cubic-bezier(0.34,1.56,0.64,1);
+      position: relative;
+    }
+    .meter-bar-fill::after {
+      content: '💖';
+      position: absolute;
+      right: -0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.5rem;
+    }
+
+    .meter-pct {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      margin-top: 1.5rem;
+    }
+
+    .meter-caption {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem;
+      color: var(--text-mid);
+      margin-top: 0.5rem;
+    }
+
+    /* ============================================================
+       SECRET MESSAGE UNLOCK
+    ============================================================ */
+    .secret-section {
+      padding: 6rem 2rem;
+      background: linear-gradient(135deg, var(--blush), var(--lilac));
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .lock-btn {
+      background: white;
+      border: 3px solid var(--rose);
+      border-radius: 28px;
+      padding: 2rem 3rem;
+      font-size: 4rem;
+      cursor: pointer;
+      margin: 2rem auto;
+      display: block;
+      transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+      box-shadow: var(--shadow);
+    }
+    .lock-btn:hover { transform: scale(1.05) rotate(-3deg); }
+    .lock-btn.unlocked { transform: scale(1.1); border-color: var(--gold-deep); box-shadow: var(--shadow-lg); }
+
+    .secret-msg {
+      display: none;
+      max-width: 600px;
+      margin: 2rem auto 0;
+      background: white;
+      border-radius: 28px;
+      padding: 3rem;
+      box-shadow: var(--shadow-lg);
+      animation: fadeIn 0.7s ease, slideUp 0.7s ease;
+      border: 2px solid var(--gold);
+    }
+    .secret-msg.show { display: block; }
+
+    .secret-msg p {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem;
+      color: var(--text-mid);
+      line-height: 2;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .footer {
+      background: linear-gradient(160deg, #2D1229, #1A0A18);
+      color: white;
+      text-align: center;
+      padding: 4rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-heart {
+      font-size: 3rem;
+      animation: heartbeat 1.2s ease-in-out infinite;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .footer-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.4rem;
+      color: var(--rose);
+      line-height: 1.8;
+    }
+
+    .footer-small {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+      margin-top: 2rem;
+      letter-spacing: 2px;
+    }
+
+    /* ============================================================
+       ANIMATIONS
+    ============================================================ */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    @keyframes floatPetal {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      33% { transform: translateY(-12px) rotate(5deg); }
+      66% { transform: translateY(5px) rotate(-3deg); }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.2); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.15); }
+      56% { transform: scale(1); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.1); opacity: 0.8; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes musicPulse {
+      0%, 100% { box-shadow: 0 8px 25px rgba(233,114,154,0.5); }
+      50% { box-shadow: 0 8px 35px rgba(233,114,154,0.8), 0 0 0 10px rgba(233,114,154,0.15); }
+    }
+
+    @keyframes confettiFall {
+      to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* ============================================================
+       MODAL / LIGHTBOX
+    ============================================================ */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(45,18,41,0.92);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+    .lightbox.show { display: flex; }
+
+    .lightbox-inner {
+      background: white;
+      border-radius: 28px;
+      max-width: 90vw;
+      max-height: 90vh;
+      overflow: auto;
+      padding: 2rem;
+      position: relative;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      background: var(--blush);
+      border: none;
+      border-radius: 50%;
+      width: 40px; height: 40px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox img, .lightbox .photo-placeholder {
+      max-width: 100%;
+      border-radius: 20px;
+      max-height: 60vh;
+      object-fit: contain;
+    }
+
+    .lightbox-quote {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.3rem;
+      color: var(--text-mid);
+      margin-top: 1.5rem;
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       SPARKLE OVERLAY
+    ============================================================ */
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      font-size: 1.5rem;
+      animation: sparkleAnim 0.8s forwards;
+    }
+    @keyframes sparkleAnim {
+      0% { opacity: 1; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1.5); }
+      100% { opacity: 0; transform: scale(0.5) translateY(-40px); }
+    }
+
+    /* ============================================================
+       TOGGLE SWITCHES
+    ============================================================ */
+    .toggle-section {
+      padding: 5rem 2rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .toggles-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-top: 2.5rem;
+    }
+
+    .toggle-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: white;
+      border-radius: 50px;
+      padding: 0.75rem 1.5rem;
+      box-shadow: var(--shadow);
+      border: 2px solid var(--rose);
+      cursor: pointer;
+      transition: all 0.3s;
+      user-select: none;
+    }
+    .toggle-chip.on {
+      background: linear-gradient(135deg, var(--rose-deep), var(--mauve));
+      border-color: transparent;
+      color: white;
+    }
+
+    .toggle-chip-label {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.1rem;
+      color: var(--text-mid);
+    }
+    .toggle-chip.on .toggle-chip-label { color: white; }
+
+    .toggle-switch {
+      width: 40px; height: 22px;
+      background: var(--blush);
+      border-radius: 50px;
+      position: relative;
+      transition: background 0.3s;
+      flex-shrink: 0;
+    }
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      left: 2px; top: 2px;
+      width: 18px; height: 18px;
+      background: white;
+      border-radius: 50%;
+      transition: left 0.3s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    .toggle-chip.on .toggle-switch { background: rgba(255,255,255,0.3); }
+    .toggle-chip.on .toggle-switch::after { left: 20px; }
+
+    /* ============================================================
+       SCROLLBAR
+    ============================================================ */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--blush); }
+    ::-webkit-scrollbar-thumb { background: var(--rose-deep); border-radius: 50px; }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 600px) {
+      .tl-item, .tl-item:nth-child(odd) { flex-direction: column; align-items: center; }
+      .timeline::before { display: none; }
+      .tl-dot { position: relative; left: auto; transform: none; margin-bottom: 1rem; }
+      .tl-content { width: 100%; text-align: center !important; }
+      .letter-card { padding: 2.5rem 1.5rem; }
+    }
+
+    /* ============================================================
+       NOTIFICATION TOAST
+    ============================================================ */
+    .toast {
+      position: fixed;
+      bottom: 6rem;
+      right: 2rem;
+      background: linear-gradient(135deg, var(--rose-deep), var(--mauve));
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 16px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.1rem;
+      box-shadow: var(--shadow-lg);
+      z-index: 10000;
+      transform: translateX(120%);
+      transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+      max-width: 260px;
+      text-align: center;
+    }
+    .toast.show { transform: translateX(0); }
+
+    /* ============================================================
+       EMOJI RAIN (activated by toggle)
+    ============================================================ */
+    .emoji-rain-el {
+      position: fixed;
+      top: -3rem;
+      font-size: 2rem;
+      z-index: 9997;
+      pointer-events: none;
+      animation: emojiRain linear forwards;
+    }
+    @keyframes emojiRain {
+      to { top: 110vh; transform: rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Floating petal canvas -->
+<canvas id="petal-canvas"></canvas>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section class="hero">
+  <span class="hero-flowers">🌸</span>
+  <span class="hero-flowers">🌺</span>
+  <span class="hero-flowers">💐</span>
+  <span class="hero-flowers">🌷</span>
+  <span class="hero-flowers">🌼</span>
+  <span class="hero-flowers">🌹</span>
+
+  <span class="crown-emoji">👑</span>
+  <span class="hero-date-badge">✨ 26th June 2026 ✨</span>
+  <h1 class="hero-title">Happy Birthday</h1>
+  <p class="hero-name">My Sona Manik 💖</p>
+  <p class="hero-subtitle">
+    On this perfect day, the universe paused, took a breath,<br>
+    and smiled — because you were born, my <em>Puchchi</em>. 🌙
+  </p>
+  <button class="age-reveal-btn" onclick="revealAge()">
+    🎂 Tap to see your age! 🎂
+  </button>
+  <div id="age-reveal" style="margin-top:2rem;display:none;">
+    <p style="font-family:'Playfair Display',serif;font-size:clamp(1.5rem,4vw,2.5rem);color:var(--mauve);">
+      You're turning <strong id="age-num" style="color:var(--rose-deep);font-size:clamp(2rem,6vw,4rem);">18</strong> today, my love ✨<br>
+      <span style="font-family:'Dancing Script',cursive;font-size:1.3rem;color:var(--text-mid);">18 years of magic, beauty & grace 🌷</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     AGE / MILESTONE COUNTER
+============================================================ -->
+<section class="age-section">
+  <span class="section-eyebrow">📅 The Numbers of You</span>
+  <h2 class="section-title">18 Years of Pure <em>Magic</em></h2>
+  <p style="font-family:'Dancing Script',cursive;font-size:1.2rem;color:var(--text-mid);">Every second has been a gift, Sonu 🌸</p>
+  <div class="countdown-grid">
+    <div class="count-box">
+      <span class="count-num">18</span>
+      <span class="count-label">🌸 Years</span>
+    </div>
+    <div class="count-box">
+      <span class="count-num">216</span>
+      <span class="count-label">🌺 Months</span>
+    </div>
+    <div class="count-box">
+      <span class="count-num" id="days-alive">6574</span>
+      <span class="count-label">💐 Days</span>
+    </div>
+    <div class="count-box">
+      <span class="count-num" id="hours-alive">157k+</span>
+      <span class="count-label">⭐ Hours</span>
+    </div>
+    <div class="count-box">
+      <span class="count-num">∞</span>
+      <span class="count-label">💖 Love</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     LOVE LETTER
+============================================================ -->
+<section class="letter-section">
+  <span class="section-eyebrow">💌 A Letter From My Heart</span>
+  <div class="letter-card">
+    <p class="letter-text">
+      My dearest <span class="highlight">Mani</span>, 🌙<br><br>
+      If the moon could speak, she would say your name — because every night she borrows
+      her glow from the light you carry inside you.<br><br>
+      You stepped into this world on the <span class="highlight">26th of June</span>, and since that day,
+      the stars have never felt quite the same. They shine a little brighter,
+      because somewhere below them lives my <span class="highlight">Sona Manik</span>. 💎<br><br>
+      Your smile is the kind that makes clocks forget to tick.
+      Your eyes — oh, your eyes — hold entire galaxies that I could spend
+      a thousand lifetimes exploring and still not reach the edges of. 🌌<br><br>
+      On this beautiful day, I want you to know:
+      <span class="highlight">you are the most precious thing this universe has ever made.</span><br><br>
+      Happy Birthday, my <span class="highlight">Puchchi</span>. 🌸
+    </p>
+    <p class="letter-sig">Forever yours, with all my heart 💗</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     PHOTO GALLERY
+============================================================ -->
+<section class="gallery-section">
+    <div class="gallery-header">
+      <span class="section-eyebrow">📸 Our Beautiful Moments</span>
+      <h2 class="section-title">A Glimpse of <em>Her World</em></h2>
+      <p style="font-family:'Dancing Script',cursive;font-size:1.1rem;color:var(--text-mid);margin-top:0.5rem;">
+        Click any card to open it 💌 — Add your photos in VS Code where marked!
+      </p>
+    </div>
+  
+    <div class="gallery-grid">
+  
+      <!-- PHOTO 1 -->
+      <div class="photo-card" onclick="openLightbox(0)">
+        <img class="photo-frame" src="photo1.jpg" alt="Sonu">
+        <div class="photo-caption">
+          <p class="photo-quote">"She is the moon — never fully seen, always breathtaking, always pulling tides." 🌙</p>
+          <div class="photo-emoji-row">🌸 💖 ✨</div>
+          <span class="photo-tag">My Moon 🌙</span>
+        </div>
+      </div>
+      
+      <!-- PHOTO 2 -->
+      <div class="photo-card" onclick="openLightbox(1)">
+        <img class="photo-frame" src="photo2.jpg" alt="Sonu">
+        <div class="photo-caption">
+          <p class="photo-quote">"Her glance is a poem — it starts with one look and ends with a forever feeling." 👁️✨</p>
+          <div class="photo-emoji-row">🌺 💕 🌟</div>
+          <span class="photo-tag">Her Glance ✨</span>
+        </div>
+      </div>
+  
+      <!-- PHOTO 3 -->
+      <div class="photo-card" onclick="openLightbox(2)">
+        <img class="photo-frame" src="photo3.jpg" alt="Sonu">
+        <div class="photo-caption">
+          <p class="photo-quote">"Her presence — a fragrance the whole room wears without knowing it." 🌺💐</p>
+          <div class="photo-emoji-row">🌷 💗 🌸</div>
+          <span class="photo-tag">Her Presence 🌺</span>
+        </div>
+      </div>
+  
+      <!-- PHOTO 4 -->
+      <div class="photo-card" onclick="openLightbox(3)">
+        <img class="photo-frame" src="photo4.jpg" alt="Sonu">
+        <div class="photo-caption">
+          <p class="photo-quote">"She smiles and the sun quietly wonders how she does it better." ☀️🌙</p>
+          <div class="photo-emoji-row">💎 🌟 💖</div>
+          <span class="photo-tag">Her Smile 😊</span>
+        </div>
+      </div>
+  
+      <!-- PHOTO 5 -->
+      <div class="photo-card" onclick="openLightbox(4)">
+        <img class="photo-frame" src="photo5.jpg" alt="Sonu">
+        <div class="photo-caption">
+          <p class="photo-quote">"When she laughs, the whole universe exhales in relief — it's still beautiful here." 🌌💕</p>
+          <div class="photo-emoji-row">🌠 ✨ 💫</div>
+          <span class="photo-tag">Her Laughter 🌙</span>
+        </div>
+      </div>
+  
+      <!-- PHOTO 6 -->
+      <div class="photo-card" onclick="openLightbox(5)">
+        <img class="photo-frame" src="photo6.jpg" alt="Sonu">
+        <div class="photo-caption">
+          <p class="photo-quote">"She is made of soft light and strong dreams — my Sona Manik, my forever." 💎🌷</p>
+          <div class="photo-emoji-row">👑 💕 🌸</div>
+          <span class="photo-tag">My Everything 💝</span>
+        </div>
+      </div>
+  
+    </div>
+  </section>
+
+<!-- ============================================================
+     MOOD BOARD
+============================================================ -->
+<section class="mood-section">
+  <span class="section-eyebrow">🎀 How Are You Feeling Today, Mani?</span>
+  <h2 class="section-title">Pick Your <em>Mood</em></h2>
+  <div class="mood-pills">
+    <button class="mood-pill" onclick="setMood(this,'happy')">😊 Happy</button>
+    <button class="mood-pill" onclick="setMood(this,'loved')">🥰 Loved</button>
+    <button class="mood-pill" onclick="setMood(this,'princess')">👸 Princess</button>
+    <button class="mood-pill" onclick="setMood(this,'dreamy')">💭 Dreamy</button>
+    <button class="mood-pill" onclick="setMood(this,'magical')">✨ Magical</button>
+    <button class="mood-pill" onclick="setMood(this,'shy')">🙈 Shy</button>
+    <button class="mood-pill" onclick="setMood(this,'sparkle')">💫 Sparkling</button>
+    <button class="mood-pill" onclick="setMood(this,'grateful')">🙏 Grateful</button>
+  </div>
+  <div class="mood-display" id="mood-display">
+    <div class="mood-emoji-big">🌸</div>
+    <p class="mood-msg">Tap a mood above, Sonu — and I'll tell you something special! 💌</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     TOGGLE FUN FEATURES
+============================================================ -->
+<section class="toggle-section">
+  <span class="section-eyebrow">🎛️ Magical Controls</span>
+  <h2 class="section-title">Your <em>Birthday Powers</em></h2>
+  <p style="font-family:'Dancing Script',cursive;font-size:1.1rem;color:var(--text-mid);margin-top:0.5rem;">Toggle these on for a magical experience! 🌟</p>
+  <div class="toggles-row">
+    <div class="toggle-chip" onclick="toggleFeature(this,'confetti')">
+      <span class="toggle-switch"></span>
+      <span class="toggle-chip-label">🎉 Confetti Rain</span>
+    </div>
+    <div class="toggle-chip" onclick="toggleFeature(this,'petals')">
+      <span class="toggle-switch"></span>
+      <span class="toggle-chip-label">🌸 Extra Petals</span>
+    </div>
+    <div class="toggle-chip" onclick="toggleFeature(this,'emoji-rain')">
+      <span class="toggle-switch"></span>
+      <span class="toggle-chip-label">💕 Emoji Rain</span>
+    </div>
+    <div class="toggle-chip" onclick="toggleFeature(this,'sparkle-cursor')">
+      <span class="toggle-switch"></span>
+      <span class="toggle-chip-label">✨ Sparkle Cursor</span>
+    </div>
+    <div class="toggle-chip" onclick="toggleFeature(this,'dark')">
+      <span class="toggle-switch"></span>
+      <span class="toggle-chip-label">🌙 Night Mode</span>
+    </div>
+    <div class="toggle-chip" onclick="toggleFeature(this,'hearts')">
+      <span class="toggle-switch"></span>
+      <span class="toggle-chip-label">💖 Hearts Everywhere</span>
+    </div>
+  </div>
+  <div style="margin-top:3rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;">
+    <button class="confetti-btn" onclick="launchConfetti()">🎊 Celebrate! Launch Confetti!</button>
+    <button class="confetti-btn" style="background:linear-gradient(135deg,var(--rose),var(--mauve));" onclick="sendBirthdayWish()">💌 Send a Wish</button>
+    <button class="confetti-btn" style="background:linear-gradient(135deg,#9B5EA2,#7B3F8A);" onclick="showGalaxy()">🌌 Galaxy Mode</button>
+  </div>
+</section>
+
+<!-- ============================================================
+     LOVE METER
+============================================================ -->
+<section class="meter-section">
+  <span class="section-eyebrow">💖 The Science of Us</span>
+  <h2 class="section-title">My Love <em>Meter</em> for You</h2>
+  <div class="love-meter-wrap">
+    <div class="meter-bar-bg">
+      <div class="meter-bar-fill" id="love-bar"></div>
+    </div>
+    <p class="meter-pct"><span id="love-pct">0</span>%</p>
+    <p class="meter-caption" id="love-caption">Loading feelings for Sona Manik... 💖</p>
+    <button class="confetti-btn" style="margin-top:2rem;" onclick="boostLoveMeter()">
+      💗 Boost the Love!
+    </button>
+  </div>
+</section>
+
+<!-- ============================================================
+     QUOTE CAROUSEL — DARK SECTION
+============================================================ -->
+<section class="quote-section">
+  <p class="stars-row">✨ 🌙 ⭐ 🌙 ✨</p>
+  <span class="section-eyebrow" style="color:var(--rose);">💬 Written in Stars, For You</span>
+  <div class="quote-carousel" id="quote-carousel">
+
+    <div class="quote-slide active">
+      <span class="quote-mark">"</span>
+      <p class="quote-text">She is the moon — she does not fight the darkness. She simply rises and lights everything anyway.</p>
+      <p class="quote-attr">— For my Sona Manik 🌙</p>
+    </div>
+
+    <div class="quote-slide">
+      <span class="quote-mark">"</span>
+      <p class="quote-text">Her beauty is not loud. It is the kind that arrives quietly, like moonrise — and by the time you notice, you're already standing in the light.</p>
+      <p class="quote-attr">— For my Puchchi 💕</p>
+    </div>
+
+    <div class="quote-slide">
+      <span class="quote-mark">"</span>
+      <p class="quote-text">Even on my worst days, one glance from her and I remember — oh, the world is still full of wonder.</p>
+      <p class="quote-attr">— For my Sonu 👁️✨</p>
+    </div>
+
+    <div class="quote-slide">
+      <span class="quote-mark">"</span>
+      <p class="quote-text">Her presence is a poem that rewrites itself every time she enters a room. I will never tire of reading it.</p>
+      <p class="quote-attr">— For my Mani 🌸</p>
+    </div>
+
+    <div class="quote-slide">
+      <span class="quote-mark">"</span>
+      <p class="quote-text">The universe has many stars. I do not wish upon any of them. I already have her.</p>
+      <p class="quote-attr">— For my Sona Manik 💎</p>
+    </div>
+
+    <div class="quote-slide">
+      <span class="quote-mark">"</span>
+      <p class="quote-text">She is eighteen now — and with every year, the stars get a little more jealous of her glow.</p>
+      <p class="quote-attr">— Happy 18th Birthday, my love 🌟</p>
+    </div>
+
+    <div class="quote-slide">
+      <span class="quote-mark">"</span>
+      <p class="quote-text">They say the moon controls the tides. But Mani — you control the tide of my every feeling, without even trying.</p>
+      <p class="quote-attr">— For my Puchchi 🌊🌙</p>
+    </div>
+
+    <div class="quote-slide">
+      <span class="quote-mark">"</span>
+      <p class="quote-text">Her laughter is the sound rain makes when it finally reaches the earth — relief, warmth, and the beginning of everything alive.</p>
+      <p class="quote-attr">— For my Sonu 💧🌸</p>
+    </div>
+
+  </div>
+  <div class="quote-arrows">
+    <button class="q-arrow" onclick="changeQuote(-1)">←</button>
+    <button class="q-arrow" onclick="changeQuote(1)">→</button>
+  </div>
+  <div class="quote-nav" id="quote-nav"></div>
+</section>
+
+<!-- ============================================================
+     WISHES WALL
+============================================================ -->
+<section class="wishes-section">
+  <div style="text-align:center;">
+    <span class="section-eyebrow">🎀 18 Wishes for 18 Years</span>
+    <h2 class="section-title">Everything I <em>Wish</em> for You</h2>
+  </div>
+  <div class="wishes-grid">
+    <div class="wish-card" data-emoji="🌸">
+      <span class="wish-icon">🌸</span>
+      <p class="wish-text">May every morning feel as soft and beautiful as you are, Sonu.</p>
+    </div>
+    <div class="wish-card" data-emoji="🌙">
+      <span class="wish-icon">🌙</span>
+      <p class="wish-text">May your nights always be filled with the kind of peace that only good hearts deserve.</p>
+    </div>
+    <div class="wish-card" data-emoji="💎">
+      <span class="wish-icon">💎</span>
+      <p class="wish-text">May you always know how rare and irreplaceable you truly are, my Sona Manik.</p>
+    </div>
+    <div class="wish-card" data-emoji="✨">
+      <span class="wish-icon">✨</span>
+      <p class="wish-text">May every dream you've kept quietly in your heart find its way into the world.</p>
+    </div>
+    <div class="wish-card" data-emoji="🌺">
+      <span class="wish-icon">🌺</span>
+      <p class="wish-text">May people see in you what I see — the most extraordinary kind of ordinary magic.</p>
+    </div>
+    <div class="wish-card" data-emoji="💕">
+      <span class="wish-icon">💕</span>
+      <p class="wish-text">May you always have someone in your corner who loves you the way you deserve — infinitely.</p>
+    </div>
+    <div class="wish-card" data-emoji="🌟">
+      <span class="wish-icon">🌟</span>
+      <p class="wish-text">May every door that matters open for you, Puchchi — and may you walk through each one with your head held high.</p>
+    </div>
+    <div class="wish-card" data-emoji="🎂">
+      <span class="wish-icon">🎂</span>
+      <p class="wish-text">May every single one of your 18 candles light a path toward something wonderful.</p>
+    </div>
+    <div class="wish-card" data-emoji="🦋">
+      <span class="wish-icon">🦋</span>
+      <p class="wish-text">May you grow into every beautiful version of yourself you have yet to meet.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TIMELINE
+============================================================ -->
+<section class="timeline-section">
+  <div style="text-align:center;margin-bottom:1rem;">
+    <span class="section-eyebrow">🗓️ The Story of Mani</span>
+    <h2 class="section-title">18 Years of <em>Her Story</em></h2>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot">👶</div>
+      <div class="tl-content">
+        <span class="tl-year">2008 🌸</span>
+        <p class="tl-text">June 26th — the world changed forever. My Sona Manik arrived. 💕</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">🌱</div>
+      <div class="tl-content">
+        <span class="tl-year">Early Years 🌷</span>
+        <p class="tl-text">A little girl who didn't know yet how magical she truly was 🌸</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">🌺</div>
+      <div class="tl-content">
+        <span class="tl-year">Growing Up 💫</span>
+        <p class="tl-text">She bloomed — quietly, beautifully — like a flower that needed no one's permission ✨</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">💖</div>
+      <div class="tl-content">
+        <span class="tl-year">Then 💕</span>
+        <p class="tl-text">She walked into my life. And I became the luckiest person in the universe 🌌</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">👑</div>
+      <div class="tl-content">
+        <span class="tl-year">Today — 2026 🎂</span>
+        <p class="tl-text">18 years of pure wonder. Happy Birthday, my Queen Puchchi! 🎉🌸</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">🌙</div>
+      <div class="tl-content">
+        <span class="tl-year">Forever ∞</span>
+        <p class="tl-text">Every year ahead is a new chapter I can't wait to read with her 💌</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECRET MESSAGE
+============================================================ -->
+<section class="secret-section">
+  <span class="section-eyebrow">🔐 A Secret Just for You</span>
+  <h2 class="section-title">Only <em>Mani</em> Gets to Read This</h2>
+  <p style="font-family:'Dancing Script',cursive;font-size:1.2rem;color:var(--text-mid);margin-top:0.5rem;">Tap the lock to unlock my secret message 🔒</p>
+  <button class="lock-btn" id="lock-btn" onclick="unlockSecret()">🔒</button>
+  <div class="secret-msg" id="secret-msg">
+    <p>
+      My Puchchi, 🌸<br><br>
+      I made this whole website just for you.<br>
+      Every line of it is a love letter.<br>
+      Every flower, every quote, every star —<br>
+      it's all been placed here with you in mind.<br><br>
+      I want you to know that loving you is<br>
+      not something I do — it's something I <em>am</em>.<br><br>
+      You are my <strong>Sona Manik</strong>. My moon. My home. 🌙<br><br>
+      <strong>Happy 18th Birthday, baby. 💎✨</strong><br><br>
+      This is just the beginning. 🚀💕
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="footer">
+  <span class="footer-heart">💗</span>
+  <p class="footer-text">
+    Made with every bit of love I have<br>
+    for my <strong>Sonu, Mani, Puchchi, Sona Manik</strong> 🌸<br>
+    Today, tomorrow, and every day after. 🌙
+  </p>
+  <p class="footer-small">✨ June 26, 2026 • Happy 18th Birthday ✨</p>
+</footer>
+
+<!-- ============================================================
+     LIGHTBOX
+============================================================ -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-inner" id="lightbox-inner">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <div class="photo-placeholder" style="max-width:400px;min-height:300px;border-radius:20px;" id="lb-img-wrap">
+      <span class="ph-icon">📸</span>
+      <span class="ph-text">Photo goes here</span>
+    </div>
+    <p class="lightbox-quote" id="lb-quote"></p>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">🌸 Sending love! 💖</div>
+
+<!-- MUSIC BUTTON (decorative) -->
+<button class="music-btn" id="music-btn" onclick="toggleMusic()" title="Toggle music vibes 🎵">🎵</button>
+
+<!-- ============================================================
+     SCRIPTS
+============================================================ -->
+<script>
+/* ========== DATA ========== */
+const photos = [
+  { quote: '"She is the moon — never fully seen, always breathtaking, always pulling tides." 🌙', tag: 'My Moon 🌙' },
+  { quote: '"Her glance is a poem — it starts with one look and ends with a forever feeling." 👁️✨', tag: 'Her Glance ✨' },
+  { quote: '"Her presence — a fragrance the whole room wears without knowing it." 🌺💐', tag: 'Her Presence 🌺' },
+  { quote: '"She smiles and the sun quietly wonders how she does it better." ☀️🌙', tag: 'Her Smile 😊' },
+  { quote: '"When she laughs, the whole universe exhales in relief — it\'s still beautiful here." 🌌💕', tag: 'Her Laughter 🌙' },
+  { quote: '"She is made of soft light and strong dreams — my Sona Manik, my forever." 💎🌷', tag: 'My Everything 💝' },
+];
+
+const moods = {
+  happy: { emoji:'😊', msg:'Of course you\'re happy — you\'re my Sonu and it\'s your birthday! The world literally smiles because you exist 🌸💖' },
+  loved: { emoji:'🥰', msg:'You ARE loved, Mani — more than all the stars in all the skies, more than any poem I could ever write for you 🌙💕' },
+  princess: { emoji:'👸', msg:'Not a princess — a QUEEN, Puchchi. My Sona Manik deserves every crown in the universe 👑✨' },
+  dreamy: { emoji:'💭', msg:'Dream big, my love. Every dream you have is just a future memory waiting to happen. I\'ll be there for every one 🌌💫' },
+  magical: { emoji:'✨', msg:'You ARE the magic, Sonu. Not just today — every single day you exist is a miracle 🌟🌸' },
+  shy: { emoji:'🙈', msg:'Even when you\'re shy, you\'re the most beautiful thing in the room. Can\'t hide that glow, Mani 💕🌺' },
+  sparkle: { emoji:'💫', msg:'Sparkling like the diamond you are, Sona Manik 💎✨ Today the whole universe is sparkling FOR YOU!' },
+  grateful: { emoji:'🙏', msg:'And I am the most grateful person alive — because somehow, I get to love you, Puchchi 🌸💌' },
+};
+
+/* ========== PETAL CANVAS ========== */
+const canvas = document.getElementById('petal-canvas');
+const ctx = canvas.getContext('2d');
+let petals = [];
+let extraPetals = false;
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+function createPetal() {
+  const emojis = ['🌸','🌺','🌷','💮','🌼','🌹','🪷'];
+  return {
+    x: Math.random() * canvas.width,
+    y: -30,
+    size: 14 + Math.random() * 20,
+    speed: 0.5 + Math.random() * 1.5,
+    drift: (Math.random() - 0.5) * 1.5,
+    spin: (Math.random() - 0.5) * 0.05,
+    angle: Math.random() * Math.PI * 2,
+    emoji: emojis[Math.floor(Math.random() * emojis.length)],
+    opacity: 0.3 + Math.random() * 0.5,
+  };
+}
+
+const maxPetals = () => extraPetals ? 40 : 15;
+
+function animatePetals() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (petals.length < maxPetals() && Math.random() < 0.15) petals.push(createPetal());
+  petals.forEach((p, i) => {
+    ctx.save();
+    ctx.globalAlpha = p.opacity;
+    ctx.font = p.size + 'px serif';
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.angle);
+    ctx.fillText(p.emoji, 0, 0);
+    ctx.restore();
+    p.y += p.speed;
+    p.x += p.drift;
+    p.angle += p.spin;
+    if (p.y > canvas.height + 50) petals.splice(i, 1);
+  });
+  requestAnimationFrame(animatePetals);
+}
+animatePetals();
+
+/* ========== HERO AGE REVEAL ========== */
+function revealAge() {
+  const d = document.getElementById('age-reveal');
+  d.style.display = 'block';
+  d.style.animation = 'fadeIn 0.7s ease, slideUp 0.7s ease';
+  launchConfetti(true);
+}
+
+/* ========== COUNTDOWN ALIVE ========== */
+function calcAlive() {
+  const born = new Date('2008-06-26T00:00:00');
+  const now  = new Date();
+  const diff = now - born;
+  const days  = Math.floor(diff / 864e5);
+  const hours = Math.floor(diff / 36e5);
+  document.getElementById('days-alive').textContent  = days.toLocaleString();
+  document.getElementById('hours-alive').textContent = (hours / 1000).toFixed(1) + 'k';
+}
+calcAlive();
+
+/* ========== MOOD ========== */
+function setMood(btn, key) {
+  document.querySelectorAll('.mood-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const m = moods[key];
+  const d = document.getElementById('mood-display');
+  d.innerHTML = `<div class="mood-emoji-big">${m.emoji}</div><p class="mood-msg">${m.msg}</p>`;
+  d.style.animation = 'none';
+  requestAnimationFrame(() => { d.style.animation = 'fadeIn 0.5s ease'; });
+  spawnSparkle();
+}
+
+/* ========== QUOTE CAROUSEL ========== */
+let qIdx = 0;
+const slides = document.querySelectorAll('.quote-slide');
+const navEl  = document.getElementById('quote-nav');
+
+slides.forEach((_, i) => {
+  const dot = document.createElement('button');
+  dot.className = 'q-dot' + (i === 0 ? ' active' : '');
+  dot.onclick = () => goQuote(i);
+  navEl.appendChild(dot);
+});
+
+function goQuote(n) {
+  slides[qIdx].classList.remove('active');
+  document.querySelectorAll('.q-dot')[qIdx].classList.remove('active');
+  qIdx = (n + slides.length) % slides.length;
+  slides[qIdx].classList.add('active');
+  document.querySelectorAll('.q-dot')[qIdx].classList.add('active');
+}
+
+function changeQuote(dir) { goQuote(qIdx + dir); }
+
+let qTimer = setInterval(() => changeQuote(1), 5000);
+
+/* ========== LOVE METER ========== */
+let lovePct = 0;
+let loveTarget = 100;
+const loveBar  = document.getElementById('love-bar');
+const lovePctEl = document.getElementById('love-pct');
+const loveCap  = document.getElementById('love-caption');
+
+const loveMessages = [
+  'Calculating feelings for Sona Manik... 💕',
+  'Overflow detected — love is infinite! 💖',
+  'ERROR: Cannot measure — too much love 🌸',
+  '100% and still climbing... 🚀💗',
+  'System overloaded with love for Mani! 🎉',
+];
+
+function animateLove() {
+  if (lovePct < loveTarget) {
+    lovePct = Math.min(lovePct + 1, loveTarget);
+    loveBar.style.width = lovePct + '%';
+    lovePctEl.textContent = lovePct;
+    setTimeout(animateLove, 20);
+  }
+}
+
+function boostLoveMeter() {
+  loveTarget = Math.min(loveTarget + 20, 999);
+  loveBar.style.width = Math.min(lovePct, 100) + '%';
+  loveCap.textContent = loveMessages[Math.floor(Math.random() * loveMessages.length)];
+  animateLove();
+  spawnSparkle();
+  showToast('💗 Love boosted! Sona Manik means everything!');
+}
+
+setTimeout(() => { loveTarget = 100; animateLove(); }, 800);
+
+/* ========== CONFETTI ========== */
+function launchConfetti(small) {
+  const colors = ['🌸','🌺','💖','✨','🎊','💕','🌷','💫','🌟','🎉','💎','👑'];
+  const count = small ? 30 : 80;
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.style.cssText = `
+        position:fixed;
+        left:${Math.random()*100}vw;
+        top:-3rem;
+        font-size:${1.2 + Math.random()*1.5}rem;
+        pointer-events:none;
+        z-index:9999;
+        animation:confettiFall ${1.5 + Math.random()*2}s linear forwards;
+      `;
+      el.textContent = colors[Math.floor(Math.random() * colors.length)];
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 4000);
+    }, i * 60);
+  }
+}
+
+/* ========== EMOJI RAIN ========== */
+let emojiRainInterval = null;
+const rainEmojis = ['💕','🌸','✨','💖','🌺','💫','🌙','💗','🌷','🎀','💎','🌟'];
+function startEmojiRain() {
+  emojiRainInterval = setInterval(() => {
+    const el = document.createElement('div');
+    el.className = 'emoji-rain-el';
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.animationDuration = (2 + Math.random()*3) + 's';
+    el.textContent = rainEmojis[Math.floor(Math.random()*rainEmojis.length)];
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 5000);
+  }, 200);
+}
+function stopEmojiRain() { clearInterval(emojiRainInterval); }
+
+/* ========== SPARKLE ON CURSOR ========== */
+let sparkleCursor = false;
+document.addEventListener('mousemove', e => {
+  if (!sparkleCursor) return;
+  const emojis = ['✨','💕','🌸','💫','⭐'];
+  const el = document.createElement('div');
+  el.className = 'sparkle';
+  el.style.left = e.clientX - 10 + 'px';
+  el.style.top  = e.clientY - 10 + 'px';
+  el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 800);
+});
+
+/* ========== TOGGLE FEATURES ========== */
+let heartsInterval = null;
+function toggleFeature(chip, feat) {
+  chip.classList.toggle('on');
+  const on = chip.classList.contains('on');
+  showToast(on ? `${chip.querySelector('.toggle-chip-label').textContent} activated! 🎉` : `Turned off 🌙`);
+  if (feat === 'confetti' && on) launchConfetti();
+  if (feat === 'petals') extraPetals = on;
+  if (feat === 'emoji-rain') on ? startEmojiRain() : stopEmojiRain();
+  if (feat === 'sparkle-cursor') sparkleCursor = on;
+  if (feat === 'dark') toggleDark(on);
+  if (feat === 'hearts') on ? startHearts() : stopHearts();
+}
+
+function toggleDark(on) {
+  document.body.style.filter = on ? 'hue-rotate(180deg) brightness(0.8)' : '';
+}
+
+function startHearts() {
+  heartsInterval = setInterval(() => {
+    const el = document.createElement('div');
+    el.className = 'emoji-rain-el';
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.animationDuration = (3 + Math.random()*3) + 's';
+    el.textContent = '💖';
+    el.style.fontSize = (1.5 + Math.random()*2) + 'rem';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 6000);
+  }, 300);
+}
+function stopHearts() { clearInterval(heartsInterval); }
+
+/* ========== GALAXY MODE ========== */
+function showGalaxy() {
+  const overlay = document.createElement('div');
+  overlay.style.cssText = `
+    position:fixed;inset:0;z-index:99999;
+    background:radial-gradient(ellipse at center,#1a0a2e 0%,#0d0017 100%);
+    display:flex;align-items:center;justify-content:center;flex-direction:column;
+    cursor:pointer;
+  `;
+  const stars = '⭐🌟💫✨🌙🌠';
+  let html = `<div style="font-family:'Dancing Script',cursive;font-size:clamp(1.5rem,5vw,3rem);color:#F9A8C9;text-align:center;padding:2rem;max-width:600px;">`;
+  html += `<div style="font-size:4rem;margin-bottom:1rem;">🌌</div>`;
+  html += `<p>In the entire galaxy, across every star and every universe —</p><br>`;
+  html += `<p style="font-size:1.4em;color:#fff;">there is no one quite like <strong style="color:#F9A8C9;">my Sona Manik</strong>.</p><br>`;
+  html += `<p style="font-size:0.9em;opacity:0.7;">Tap anywhere to return 🌸</p>`;
+  html += `</div>`;
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement('div');
+    s.style.cssText = `position:absolute;left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:${0.5+Math.random()*1.5}rem;opacity:${0.3+Math.random()*0.7};animation:pulse ${1+Math.random()*3}s ease-in-out infinite;pointer-events:none;`;
+    s.textContent = stars[Math.floor(Math.random()*stars.length)];
+    overlay.appendChild(s);
+  }
+  overlay.innerHTML += html;
+  overlay.onclick = () => overlay.remove();
+  document.body.appendChild(overlay);
+}
+
+/* ========== SEND WISH ========== */
+function sendBirthdayWish() {
+  const wishes = [
+    '🌸 Sending all the love to my Sona Manik!',
+    '💖 You deserve the whole universe, Mani!',
+    '🌙 Happy Birthday my Puchchi! 18 looks beautiful on you!',
+    '✨ Sonu, you make everything better just by existing!',
+    '💎 My Sona Manik — forever and always! 🌺',
+  ];
+  showToast(wishes[Math.floor(Math.random()*wishes.length)]);
+  launchConfetti(true);
+  spawnSparkle();
+}
+
+/* ========== SECRET UNLOCK ========== */
+function unlockSecret() {
+  const btn = document.getElementById('lock-btn');
+  const msg = document.getElementById('secret-msg');
+  btn.textContent = '🔓';
+  btn.classList.add('unlocked');
+  msg.classList.add('show');
+  launchConfetti(true);
+  showToast('💌 Secret unlocked just for you, Puchchi!');
+}
+
+/* ========== LIGHTBOX ========== */
+function openLightbox(idx) {
+  const lb  = document.getElementById('lightbox');
+  const wrap = document.getElementById('lb-img-wrap');
+  const quote = document.getElementById('lb-quote');
+  
+  // Remove the pink placeholder background pattern
+  wrap.classList.remove('photo-placeholder');
+  wrap.style.background = 'transparent';
+
+  // Insert the actual image into the lightbox based on the clicked card
+  wrap.innerHTML = `<img src="photo${idx + 1}.jpg" alt="Sonu" style="max-width: 100%; max-height: 65vh; border-radius: 20px; object-fit: contain; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">`;
+  
+  // Keep the beautiful quotes
+  quote.innerHTML = photos[idx].quote + '<br><br><strong style="color:var(--rose-deep);">' + photos[idx].tag + '</strong>';
+  
+  lb.classList.add('show');
+}
+function closeLightbox(e) {
+  if (!e || e.target === document.getElementById('lightbox')) {
+    document.getElementById('lightbox').classList.remove('show');
+  }
+}
+
+/* ========== TOAST ========== */
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+/* ========== MUSIC TOGGLE (Auto-Injecting) ========== */
+let musicOn = false;
+
+function toggleMusic() {
+  // 1. Check if the audio tag exists, if not, create it!
+  let music = document.getElementById('bg-music');
+  if (!music) {
+    music = document.createElement('audio');
+    music.id = 'bg-music';
+    music.src = 'music.mp3'; // Make sure your file is named music.mp3
+    music.loop = true;
+    document.body.appendChild(music);
+  }
+
+  musicOn = !musicOn;
+  
+  if (musicOn) {
+    music.play().catch(e => console.log("Music play blocked by browser, click button again"));
+    document.getElementById('music-btn').textContent = '🎶';
+    showToast('🎵 Vibes: ON — feeling the birthday magic! 💕');
+  } else {
+    music.pause();
+    document.getElementById('music-btn').textContent = '🎵';
+    showToast('🎵 Music paused 🌙');
+  }
+}
+
+/* ========== SPARKLE SPAWN ========== */
+function spawnSparkle() {
+  const emojis = ['✨','💖','🌸','💫','⭐'];
+  for (let i = 0; i < 5; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'sparkle';
+      el.style.left = (20 + Math.random()*60) + 'vw';
+      el.style.top  = (20 + Math.random()*60) + 'vh';
+      el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 800);
+    }, i * 100);
+  }
+}
+
+/* ========== INTERSECTION OBSERVER (scroll reveals) ========== */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.photo-card, .wish-card, .count-box, .tl-content').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(30px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  obs.observe(el);
+});
+
+/* ========== AUTO CELEBRATE ON LOAD ========== */
+setTimeout(() => {
+  showToast('🎉 Happy Birthday Sona Manik! 18 is beautiful! 🌸💖');
+  launchConfetti();
+}, 1200);
+
+setTimeout(() => spawnSparkle(), 2000);
+</script>
+</body>
+</html>
